@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>루나홈 | 돈 새는 살림, 숫자로 막아요</title>
+<style>
+  :root {
+    --bg: #F6F1EA;
+    --surface: #FFFDF9;
+    --surface-alt: #EFE7DC;
+    --text: #2A241E;
+    --text-muted: #766B5F;
+    --accent: #B87D4B;
+    --accent-soft: #F3E5D4;
+    --accent-text: #8C5528;
+    --border: rgba(42, 36, 30, 0.09);
+    --shadow: 0 6px 20px rgba(42, 36, 30, 0.05);
+    --radius: 18px;
+    --num-bg: #2A241E;
+    --num-fg: #FFFDF9;
+    --font-display: 'Hahmlet', 'Pretendard', serif;
+    --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.45;
+  }
+
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 28px 16px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* Profile Header */
+  .profile {
+    text-align: center;
+    padding: 4px 0 22px;
+  }
+  .logo-badge {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .profile h1 {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .profile .tagline {
+    margin: 0 auto 14px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    max-width: 300px;
+  }
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(42, 36, 30, 0.03);
+    transition: transform 0.15s ease;
+  }
+  .social-btn:active { transform: scale(0.96); }
+
+  /* Series Strip */
+  .series-wrap {
+    margin: 4px 0 14px;
+    min-width: 0;
+  }
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 8px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .series-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .series-strip::-webkit-scrollbar { display: none; }
+  .series-card {
+    flex: 0 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 13px;
+    min-width: 142px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .series-card.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .series-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-text);
+    margin-bottom: 3px;
+  }
+  .series-name {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Search & Categories */
+  .search-box {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .search-box svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 12px 14px 12px 40px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input::placeholder { color: var(--text-muted); }
+
+  .cat-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .cat-strip::-webkit-scrollbar { display: none; }
+  .cat-chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .cat-chip.active {
+    background: var(--num-bg);
+    color: var(--num-fg);
+    border-color: transparent;
+  }
+
+  /* Product List */
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .item-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease;
+  }
+  .item-card:active { transform: scale(0.985); }
+  .item-num {
+    flex: 0 0 auto;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--num-bg);
+    color: var(--num-fg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.02em;
+  }
+  .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .item-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+    flex-wrap: wrap;
+  }
+  .badge-aff {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .badge-series {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .item-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .item-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .item-arrow {
+    flex: 0 0 auto;
+    color: var(--text-muted);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+  }
+
+  .disclosure {
+    margin-top: 22px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-alt);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="profile">
+      <div class="logo-badge" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <path d="M7 17L18 8L29 17V28C29 29.1 28.1 30 27 30H9C7.9 30 7 29.1 7 28V17Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M21.5 14.5C19.8 14.5 18.5 15.8 18.5 17.5C18.5 19.2 19.8 20.5 21.5 20.5C22.2 20.5 22.8 20.3 23.3 19.9C22.8 21.1 21.6 22 20.2 22C18.3 22 16.8 20.5 16.8 18.6C16.8 16.7 18.3 15.2 20.2 15.2C20.7 15.2 21.1 15.3 21.5 14.5Z" fill="var(--accent)"/>
+        </svg>
+      </div>
+      <h1>루나홈</h1>
+      <p class="tagline">돈 새는 살림, 숫자로 막아요<br>출처 있는 정보 · 직접 써본 꿀템만 모았어요</p>
+      <div class="socials">
+        <a class="social-btn" href="https://www.youtube.com/@LunaC-d3v" target="_blank" rel="noopener">유튜브</a>
+        <a class="social-btn" href="https://www.instagram.com/runa.c_" target="_blank" rel="noopener">인스타</a>
+        <a class="social-btn" href="https://www.tiktok.com/@runa.c5" target="_blank" rel="noopener">틱톡</a>
+        <a class="social-btn" href="https://www.threads.com/@runa.c_" target="_blank" rel="noopener">스레드</a>
+      </div>
+    </header>
+
+    <section class="series-wrap">
+      <div class="section-title">
+        <span>시리즈별 모아보기</span>
+        <span style="font-weight:500;">눌러서 필터</span>
+      </div>
+      <div class="series-strip">
+        <button class="series-card" data-series="all">
+          <div class="series-tag">전체 보기</div>
+          <div class="series-name">모든 추천템 (18)</div>
+        </button>
+        <button class="series-card" data-series="laundry">
+          <div class="series-tag">돈 새는 살림 #3</div>
+          <div class="series-name">이불·패딩 집세탁</div>
+        </button>
+        <button class="series-card" data-series="kitchen">
+          <div class="series-tag">살림 한 장 #1</div>
+          <div class="series-name">주방·욕실 관리</div>
+        </button>
+        <button class="series-card" data-series="winter">
+          <div class="series-tag">겨울 결로·정리</div>
+          <div class="series-name">창문 물기·수납</div>
+        </button>
+      </div>
+    </section>
+
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input class="search-input" id="searchInput" type="search" placeholder="번호(018) 또는 상품명 검색...">
+    </div>
+
+    <div class="cat-strip" id="catStrip">
+      <button class="cat-chip active" data-cat="all">전체</button>
+      <button class="cat-chip" data-cat="살림">살림·세탁</button>
+      <button class="cat-chip" data-cat="주방">주방·청소</button>
+      <button class="cat-chip" data-cat="뷰티">뷰티·정리</button>
+      <button class="cat-chip" data-cat="식품">식품</button>
+    </div>
+
+    <div class="item-list" id="itemList"></div>
+
+    <div class="disclosure">
+      이 페이지에는 쿠팡 파트너스 등 제휴 마케팅 링크가 포함되어 있으며, 링크를 통해 구매 시 일정 수수료를 제공받을 수 있습니다.
+    </div>
+  </div>
+
+<script>
+const ITEMS = [
+  { num: "018", title: "다운워시 패딩·구스이불 전용 세제", note: "풍성함 유지 · 집세탁 필수템", cat: "살림", series: "laundry", aff: "쿠팡", url: "https://link.coupang.com/a/i8N7fs3Ike" },
+  { num: "017", title: "먼지·물기 제거 만능 스퀴지", note: "욕실·창문 물기 한 번에 정리", cat: "살림", series: "winter", aff: "쿠팡", url: "https://link.coupang.com/a/ikCylEJnAy" },
+  { num: "016", title: "일회용 매직 브러쉬 주방행주", note: "물 안 묻히고 기름때 쓱 닦기", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://link.coupang.com/a/ihMF8H5dVk" },
+  { num: "015", title: "소바바 황금홀릭 순살치킨 4팩", note: "에어프라이어 쟁여두는 간식", cat: "식품", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/gJy47A2hEq" },
+  { num: "014", title: "소바바 황금홀릭 후라이드 순살", note: "바삭한 순살 간편식", cat: "식품", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/gJy31Bx6uO" },
+  { num: "013", title: "올지 분리수납 빨래바구니 대형", note: "세탁물 종류별로 깔끔하게 분리", cat: "살림", series: "laundry", aff: "쿠팡", url: "https://link.coupang.com/a/gCa1AYiUbQ" },
+  { num: "012", title: "글루타치온 리포좀 크림 (2개)", note: "겨울철 속보습·톤케어 데일리", cat: "뷰티", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/gBDW1kJfky" },
+  { num: "011", title: "디어커스 피니셔 스퀴지", note: "욕실 물기 자국 컷", cat: "살림", series: "kitchen", aff: "쿠팡", url: "https://link.coupang.com/a/gBDFL1IcPQ" },
+  { num: "010", title: "샤워기헤드 + 휴대용 파우치 세트", note: "집·여행 겸용 필터 샤워기", cat: "살림", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/gBDzREGn8e" },
+  { num: "009", title: "물때지우개 오렌지 본품", note: "수전·거울 하얀 물때 제거", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://link.coupang.com/a/gBDymFZqM0" },
+  { num: "008", title: "DASH 워터팝 물때 클리너", note: "문지르기 쉬운 거품 세정제", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://link.coupang.com/a/gBDx1pZkyq" },
+  { num: "007", title: "꾸버가 철판떼기 낙지볶음", note: "매콤한 한 끼 집밥 간편식", cat: "식품", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/gBDvuk4y3U" },
+  { num: "006", title: "꼬치어묵전골 & 유부주머니", note: "추운 날 바로 끓이는 국물 요리", cat: "식품", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/gBDuXdGj7c" },
+  { num: "005", title: "다용도 서랍 정리 트레이 15p", note: "뒤죽박죽 서랍 5분 만에 정리", cat: "뷰티", series: "winter", aff: "쿠팡", url: "https://link.coupang.com/a/gBDpa4WpJk" },
+  { num: "004", title: "올인원 투명 화장품 정리함", note: "화장대 위 한눈에 보이게", cat: "뷰티", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/gBDodHEDOC" },
+  { num: "003", title: "분리형 100L 냄새차단 세탁바구니 2단", note: "흰옷·어두운옷 섞이지 않게", cat: "살림", series: "laundry", aff: "쿠팡", url: "https://link.coupang.com/a/gBDldXaSfQ" },
+  { num: "002", title: "무선 유리 물기흡입 전동 스퀴지", note: "겨울 창문 결로 물기 싹 흡입", cat: "살림", series: "winter", aff: "쿠팡", url: "https://link.coupang.com/a/gvsizs18Oi" },
+  { num: "001", title: "당도선별 수박 8kg 이상", note: "제철 과일 추천", cat: "식품", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/cIS4U2" }
+];
+
+let currentCat = "all";
+let currentSeries = "all";
+let query = "";
+
+function renderItems() {
+  const list = document.getElementById("itemList");
+  const q = query.trim().toLowerCase();
+  const filtered = ITEMS.filter(item => {
+    const matchCat = currentCat === "all" || item.cat === currentCat;
+    const matchSeries = currentSeries === "all" || item.series === currentSeries;
+    const matchQ = !q || item.num.includes(q) || item.title.toLowerCase().includes(q) || item.note.toLowerCase().includes(q);
+    return matchCat && matchSeries && matchQ;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state">조건에 맞는 상품이 없어요. 검색어나 필터를 바꿔보세요.</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(item => `
+    <a class="item-card" href="${item.url}" target="_blank" rel="noopener">
+      <div class="item-num">${item.num}</div>
+      <div class="item-body">
+        <div class="item-meta">
+          <span class="badge-aff">${item.aff}</span>
+          <span class="badge-series">${item.cat}</span>
+        </div>
+        <p class="item-title">${item.title}</p>
+        <p class="item-note">${item.note}</p>
+      </div>
+      <svg class="item-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </a>
+  `).join("");
+}
+
+document.querySelectorAll("[data-cat]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentCat = btn.dataset.cat;
+    document.querySelectorAll("[data-cat]").forEach(b => b.classList.toggle("active", b === btn));
+    renderItems();
+  });
+});
+
+document.querySelectorAll("[data-series]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const s = btn.dataset.series;
+    currentSeries = (currentSeries === s && s !== "all") ? "all" : s;
+    document.querySelectorAll("[data-series]").forEach(b => {
+      b.classList.toggle("active", b.dataset.series === currentSeries && currentSeries !== "all");
+    });
+    renderItems();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  query = e.target.value;
+  renderItems();
+});
+
+renderItems();
+</script>
+</body>
+</html>
