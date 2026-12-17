@@ -381,7 +381,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
       </svg>
-      <input class="search-input" id="searchInput" type="search" placeholder="번호(018) 또는 상품명 검색...">
+      <input class="search-input" id="searchInput" type="search" placeholder="번호(055) 또는 상품명 검색...">
     </div>
 
     <div class="cat-strip" id="catStrip">
@@ -390,6 +390,8 @@
       <button class="cat-chip" data-cat="주방">주방·청소</button>
       <button class="cat-chip" data-cat="뷰티">뷰티·정리</button>
       <button class="cat-chip" data-cat="식품">식품</button>
+      <button class="cat-chip" data-cat="겨울">겨울·결로</button>
+      <button class="cat-chip" data-cat="디지털">디지털</button>
     </div>
     </div>
 
@@ -402,6 +404,43 @@
 
 <script>
 const ITEMS = [
+  { num: "055", title: "렉사 뮤즈 SSD 1TB 초박형 외장 SSD", note: "카드처럼 얇은 1TB 외장 SSD", cat: "디지털", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/jyGVS8piU0", img: "images/055.jpg" },
+  { num: "054", title: "다우니 실내건조 섬유유연제 1L 2개", note: "실내 건조 냄새·정전기 해결", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/8938973449", img: "images/054.jpg" },
+  { num: "053", title: "타이거라이프 현관 방한 방풍커튼", note: "현관 냉기 막는 자석 커튼", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/8399353189", img: "images/053.jpg" },
+  { num: "052", title: "밀스턴 초강력 외풍차단 방풍비닐", note: "뽁뽁이보다 두꺼운 외풍 차단", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/6795362843", img: "images/052.jpg" },
+  { num: "051", title: "물먹는하마 습기제거제 옷장용 8개", note: "옷장 곰팡이·냄새 차단", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/2788452", img: "images/051.jpg" },
+  { num: "050", title: "스코홈 북유럽 뽁뽁이 슈퍼스타", note: "눈꽃 패턴 겨울 인테리어", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/7685329559", img: "images/050.jpg" },
+  { num: "049", title: "뽁순이 3중 뽁뽁이 단열에어캡", note: "물만 뿌려 붙이는 단열시트", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/34357682", img: "images/049.jpg" },
+  { num: "048", title: "탐사 3중 단열뽁뽁이 에어캡", note: "결로·외풍·난방비 한 번에", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/320451654", img: "images/048.jpg" },
+  { num: "047", title: "탐사 포켓용 핫팩 90g 30개", note: "12월엔 이거, 30개 대용량", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/319688139", img: "images/047.jpg" },
+  { num: "046", title: "고메 치즈 함박 스테이크 152g x 4", note: "아이 반찬·도시락 소포장", cat: "식품", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/5493370086", img: "images/046.jpg" },
+  { num: "045", title: "오늘차림 한돈 고추장 제육볶음 600g", note: "밥 위에 바로 얹는 반찬", cat: "식품", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/6675545232", img: "images/045.jpg" },
+  { num: "044", title: "곰곰 뚝배기 불고기 400g x 3", note: "데우기만 하면 반찬 완성", cat: "식품", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/8401027417", img: "images/044.jpg" },
+  { num: "043", title: "프레시지 더큰 햄가득 부대전골 2인분", note: "추운 날 2인 저녁 한 냄비", cat: "식품", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/1717552921", img: "images/043.jpg" },
+  { num: "042", title: "하림 용가리치킨 850g", note: "에어프라이어 간식 대표", cat: "식품", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/290174474", img: "images/042.jpg" },
+  { num: "041", title: "곰곰 김치볶음밥 300g x 6", note: "전자레인지 3분 한 끼", cat: "식품", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/185917305", img: "images/041.jpg" },
+  { num: "040", title: "비비고 왕교자 1.05kg", note: "냉동실 필수템 국민 만두", cat: "식품", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/158010844", img: "images/040.jpg" },
+  { num: "039", title: "코멧 홈 규조토 욕실 매트 그레이", note: "겨울에도 발 안 시린 매트", cat: "뷰티", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/189630131", img: "images/039.jpg" },
+  { num: "038", title: "브레프 파워액티브 변기세정제 2개", note: "물탱크에 넣어두면 청소 끝", cat: "뷰티", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/7568167259", img: "images/038.jpg" },
+  { num: "037", title: "셀리맥스 어성초 BHA 필링 패드 60매", note: "하루 한 장 각질 정리 패드", cat: "뷰티", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/6470133507", img: "images/037.jpg" },
+  { num: "036", title: "일리윤 히알루론 수분크림 100ml", note: "만원 이하 대용량 수분크림", cat: "뷰티", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/1176713569", img: "images/036.jpg" },
+  { num: "035", title: "피지오겔 데일리 모이스쳐 크림 75ml", note: "민감·건조 피부 진정 크림", cat: "뷰티", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/6492007298", img: "images/035.jpg" },
+  { num: "034", title: "닥터지 블랙 스네일크림 50ml", note: "10만 리뷰 베스트 크림", cat: "뷰티", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/8633754180", img: "images/034.jpg" },
+  { num: "033", title: "세타필 모이스춰라이징 로션 591ml", note: "겨울 건조 피부 온몸 로션", cat: "뷰티", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/7164345502", img: "images/033.jpg" },
+  { num: "032", title: "코멧 키친 접이식 레인지 가림막", note: "전자레인지 기름 튐 방지", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://www.coupang.com/vp/products/8190563274", img: "images/032.jpg" },
+  { num: "031", title: "달팽이리빙 퀴진드마망 싱크대 물막이", note: "설거지할 때 옷 안 젖게", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://www.coupang.com/vp/products/6542739738", img: "images/031.jpg" },
+  { num: "030", title: "실리만 실리콘 하모니 와이드 뒤집개", note: "코팅팬 안 긁는 실리콘 뒤집개", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://www.coupang.com/vp/products/7052394400", img: "images/030.jpg" },
+  { num: "029", title: "키친플라워 알파 전기주전자 1.8L", note: "1.8L 대용량 스텐 주전자", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://www.coupang.com/vp/products/28576553", img: "images/029.jpg" },
+  { num: "028", title: "이지앤프리 블랙락 밀폐용기 1.4L 4개", note: "한 손으로 여는 검정 밀폐용기", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://www.coupang.com/vp/products/6905482992", img: "images/028.jpg" },
+  { num: "027", title: "코멧 키친 스테인레스 식기건조대 2단", note: "설거지 후 둘 곳 고민 끝", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://www.coupang.com/vp/products/1689758732", img: "images/027.jpg" },
+  { num: "026", title: "코멧 키친 티타늄코팅 후라이팬 30cm", note: "30cm 하나로 온 가족 요리", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://www.coupang.com/vp/products/1419414761", img: "images/026.jpg" },
+  { num: "025", title: "코멧 이염방지 세탁시트 200매", note: "흰옷 색옷 섞어 빨래할 때", cat: "살림", series: "laundry", aff: "쿠팡", url: "https://www.coupang.com/vp/products/7755865565", img: "images/025.jpg" },
+  { num: "024", title: "스카트 유리·거울 세정 청소티슈 4개", note: "겨울 거울 물기 한 장 정리", cat: "살림", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/7217431210", img: "images/024.jpg" },
+  { num: "023", title: "엠비코 다용도 팬트리 정리함 4개", note: "팬트리·싱크대 칸막이 4개", cat: "살림", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/8518199550", img: "images/023.jpg" },
+  { num: "022", title: "코멧 홈 베이직 스탠드 행거 블랙", note: "옷장 없이도 옷 정리", cat: "살림", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/1676362802", img: "images/022.jpg" },
+  { num: "021", title: "코멧 모던 슬림서랍장 화이트 3단", note: "틈새에 쏙 흰 3단 서랍장", cat: "살림", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/8234580910", img: "images/021.jpg" },
+  { num: "020", title: "코멧 테이프 클리너 리필 16cm x 12m 9개", note: "돌돌이 리필 9개 대용량", cat: "살림", series: "all", aff: "쿠팡", url: "https://www.coupang.com/vp/products/274935456", img: "images/020.jpg" },
+  { num: "019", title: "코멧 스프레이 밀대걸레 + 패드 5개", note: "물통 없이 획 닦는 밀대", cat: "살림", series: "kitchen", aff: "쿠팡", url: "https://www.coupang.com/vp/products/6113657232", img: "images/019.jpg" },
   { num: "018", title: "다운워시 패딩·구스이불 전용 세제", note: "풍성함 유지 · 집세탁 필수템", cat: "살림", series: "laundry", aff: "쿠팡", url: "https://link.coupang.com/a/i8N7fs3Ike" , img: "images/018.jpg" },
   { num: "017", title: "먼지·물기 제거 만능 스퀴지", note: "욕실·창문 물기 한 번에 정리", cat: "살림", series: "winter", aff: "쿠팡", url: "https://link.coupang.com/a/ikCylEJnAy" , img: "images/017.jpg" },
   { num: "016", title: "일회용 매직 브러쉬 주방행주", note: "물 안 묻히고 기름때 쓱 닦기", cat: "주방", series: "kitchen", aff: "쿠팡", url: "https://link.coupang.com/a/ihMF8H5dVk" , img: "images/016.jpg" },
@@ -426,8 +465,8 @@ let currentCat = "all";
 let currentSeries = "all";
 let query = "";
 
-const CAT_ORDER = ["살림", "주방", "뷰티", "식품"];
-const CAT_LABEL = { "살림": "살림·세탁", "주방": "주방·청소", "뷰티": "뷰티·정리", "식품": "식품·간편식" };
+const CAT_ORDER = ["살림", "주방", "뷰티", "식품", "겨울", "디지털"];
+const CAT_LABEL = { "살림": "살림·세탁", "주방": "주방·청소", "뷰티": "뷰티·정리", "식품": "식품·간편식", "겨울": "겨울·결로", "디지털": "디지털" };
 
 function itemCard(item) {
   return `
