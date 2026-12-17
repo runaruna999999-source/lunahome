@@ -197,6 +197,31 @@
   }
 
   /* Product List */
+  .cat-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 18px 4px 9px;
+  }
+  .cat-head:first-child { margin-top: 4px; }
+  .cat-head h2 {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .cat-head .cat-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+  .cat-head .cat-bar {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 4px;
+  }
   .item-list {
     display: flex;
     flex-direction: column;
@@ -391,6 +416,28 @@ let currentCat = "all";
 let currentSeries = "all";
 let query = "";
 
+const CAT_ORDER = ["살림", "주방", "뷰티", "식품"];
+const CAT_LABEL = { "살림": "살림·세탁", "주방": "주방·청소", "뷰티": "뷰티·정리", "식품": "식품·간편식" };
+
+function itemCard(item) {
+  return `
+    <a class="item-card" href="${item.url}" target="_blank" rel="noopener">
+      <img class="item-thumb" src="${item.img}" alt="" loading="lazy">
+      <div class="item-body">
+        <div class="item-meta">
+          <span class="item-num-sm">${item.num}</span>
+          <span class="badge-aff">${item.aff}</span>
+          <span class="badge-series">${item.cat}</span>
+        </div>
+        <p class="item-title">${item.title}</p>
+        <p class="item-note">${item.note}</p>
+      </div>
+      <svg class="item-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </a>`;
+}
+
 function renderItems() {
   const list = document.getElementById("itemList");
   const q = query.trim().toLowerCase();
@@ -406,22 +453,23 @@ function renderItems() {
     return;
   }
 
-  list.innerHTML = filtered.map(item => `
-    <a class="item-card" href="${item.url}" target="_blank" rel="noopener">
-      <img class="item-thumb" src="${item.img}" alt="" loading="lazy">
-      <div class="item-body">
-        <div class="item-meta">
-          <span class="item-num-sm">${item.num}</span>
-          <span class="badge-aff">${item.aff}</span>
-          <span class="badge-series">${item.cat}</span>
-        </div>
-        <p class="item-title">${item.title}</p>
-        <p class="item-note">${item.note}</p>
-      </div>
-      <svg class="item-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <path d="M9 18l6-6-6-6"/>
-      </svg>
-    </a>
+  const grouped = currentCat === "all" && !q;
+  if (!grouped) {
+    list.innerHTML = filtered.map(itemCard).join("");
+    return;
+  }
+
+  const groups = {};
+  filtered.forEach(item => { (groups[item.cat] = groups[item.cat] || []).push(item); });
+  const cats = CAT_ORDER.filter(c => groups[c]).concat(Object.keys(groups).filter(c => !CAT_ORDER.includes(c)));
+
+  list.innerHTML = cats.map(cat => `
+    <div class="cat-head">
+      <h2>${CAT_LABEL[cat] || cat}</h2>
+      <span class="cat-count">${String(groups[cat].length).padStart(2, "0")}</span>
+      <span class="cat-bar"></span>
+    </div>
+    ${groups[cat].map(itemCard).join("")}
   `).join("");
 }
 
