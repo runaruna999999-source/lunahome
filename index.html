@@ -404,7 +404,7 @@
 
 <script>
 const ITEMS = [
-  { num: "055", title: "렉사 뮤즈 SSD 1TB 초박형 외장 SSD", note: "카드처럼 얇은 1TB 외장 SSD", cat: "디지털", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/jyGVS8piU0", img: "images/055.jpg" },
+  { num: "055", title: "렉사 뮤즈 SSD 1TB 초박형 외장 SSD", note: "카드처럼 얇은 1TB 외장 SSD", cat: "디지털", series: "all", aff: "쿠팡", url: "https://link.coupang.com/a/jyGVS8piU0", img: "images/055.jpg", featured: true },
   { num: "054", title: "다우니 실내건조 섬유유연제 1L 2개", note: "실내 건조 냄새·정전기 해결", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/8938973449", img: "images/054.jpg" },
   { num: "053", title: "타이거라이프 현관 방한 방풍커튼", note: "현관 냉기 막는 자석 커튼", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/8399353189", img: "images/053.jpg" },
   { num: "052", title: "밀스턴 초강력 외풍차단 방풍비닐", note: "뽁뽁이보다 두꺼운 외풍 차단", cat: "겨울", series: "winter", aff: "쿠팡", url: "https://www.coupang.com/vp/products/6795362843", img: "images/052.jpg" },
@@ -508,11 +508,23 @@ function renderItems() {
     return;
   }
 
+  const featured = filtered.filter(item => item.featured);
+  const rest = filtered.filter(item => !item.featured);
+
   const groups = {};
-  filtered.forEach(item => { (groups[item.cat] = groups[item.cat] || []).push(item); });
+  rest.forEach(item => { (groups[item.cat] = groups[item.cat] || []).push(item); });
   const cats = CAT_ORDER.filter(c => groups[c]).concat(Object.keys(groups).filter(c => !CAT_ORDER.includes(c)));
 
-  list.innerHTML = cats.map(cat => `
+  const featuredHtml = featured.length ? `
+    <div class="cat-head">
+      <h2>이번 주 추천</h2>
+      <span class="cat-count">${String(featured.length).padStart(2, "0")}</span>
+      <span class="cat-bar"></span>
+    </div>
+    ${featured.map(itemCard).join("")}
+  ` : "";
+
+  list.innerHTML = featuredHtml + cats.map(cat => `
     <div class="cat-head">
       <h2>${CAT_LABEL[cat] || cat}</h2>
       <span class="cat-count">${String(groups[cat].length).padStart(2, "0")}</span>
